@@ -12,7 +12,8 @@ export async function POST(request: NextRequest) {
         }
 
         const buffer = Buffer.from(await file.arrayBuffer());
-        const filename = Date.now() + '_' + file.name.replaceAll(' ', '_');
+        const safeName = path.basename(file.name).replace(/[^a-zA-Z0-9._-]/g, '_');
+        const filename = Date.now() + '_' + safeName.replaceAll(' ', '_');
         const publicPath = path.join(process.cwd(), 'public', 'uploads');
 
         await writeFile(path.join(publicPath, filename), buffer);
